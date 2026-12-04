@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ProductoService } from '../../services/producto.service';
 
 @Component({
   selector: 'app-producto',
@@ -6,35 +7,37 @@ import { Component } from '@angular/core';
   styleUrl: './producto.component.css'
 })
 export class ProductoComponent {
-  products:any[]=[
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"},
-    {id:1, nombre: "Teclado", precio:394.96, categoria_id:5, stock: 12, estado:"COMPLETO"}
+
+  private productoService = inject(ProductoService);
+
+  categorias: any = [
+    { name: 'Ropa Dama', code: 'RD' },
+    { name: 'Ropa Caballero', code: 'RC' },
+    { name: 'Herramientas', code: 'He' },
+    { name: 'Tecnología', code: 'Tec' },
+    { name: 'Hogar', code: 'Hgr' }
   ];
-  cols: any[]=[];
-  openNew(){
+
+  products: any[] = [];
+  cols: any[] = [];
+
+  constructor() {
+    this.productoService.funListar2().subscribe(
+      (res: any) => {
+        this.products = res.data;
+      }
+    );
+  }
+
+  openNew() {
 
   }
 
-  
-
-  editProduct(prod:any){
+  editProduct(prod: any) {
 
   }
 
-  deleteProduct(prod:any){
+  deleteProduct(prod: any) {
 
   }
 
