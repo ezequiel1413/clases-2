@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
@@ -8,27 +8,53 @@ import { Router } from '@angular/router';
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
 
   private authService = inject(AuthService);
   private router = inject(Router);
 
+  errorMensaje: string = '';
+
   loginForm = new FormGroup({
-    email: new FormControl("", [Validators.email, Validators.required]),
-    password: new FormControl("", Validators.required)
+    email: new FormControl('', [Validators.email, Validators.required]),
+    password: new FormControl('', Validators.required),
+    rememberMe: new FormControl(false)
   });
 
-  funIngresar() {
-    this.authService.loginConNest(this.loginForm.value).subscribe(
-      (res: any) => {
-        console.log(res);
-        localStorage.setItem('acces_token', res.token);
-        this.router.navigate(["/admin"]);
-      },
-      (error) => {
-        console.log(error);
+  ngOnInit(): void {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const savedEmail = localStorage.getItem('remember_email');
+      if (savedEmail) {
+        this.loginForm.patchValue({
+          email: savedEmail,
+          rememberMe: true
+        });
       }
-    );
+    }
   }
 
+  funIngresar() {
+    if (this.loginForm.invalid) return;
+    this.errorMensaje = '';
+
+    const { email, password, rememberMe } = this.loginForm.value;
+
+    this.authService.loginConNest({ email, password }).subscribe({
+      next: (res: any) => {
+        localStorage.setItem('acces_token', res.token);
+
+        if (rememberMe && email) {
+          localStorage.setItem('remember_email', email);
+        } else {
+          localStorage.removeItem('remember_email');
+        }
+
+        this.router.navigate(['/admin']);
+      },
+      error: (error) => {
+        console.error(error);
+        this.errorMensaje = 'Correo o contraseña incorrectos.';
+      }
+    });
+  }
 }
