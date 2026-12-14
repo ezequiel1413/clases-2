@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment.development';
 
 @Injectable({
@@ -7,18 +7,14 @@ import { environment } from '../../../environments/environment.development';
 })
 export class AuthService {
 
-  private baseUrl=environment.urlServidor
-  private http=inject(HttpClient)
+  private baseUrl = environment.urlServidor;
+  private http = inject(HttpClient);
 
-  //constructor(private http: HttpClient) { }  de esta forma se inyectaba en versiones anteriores de Angular
-
-  constructor(){}
-
-  loginConNest(credenciales: any){
+  loginConNest(credenciales: any) {
     return this.http.post<any>(`${this.baseUrl}/auth/login`, credenciales);
   }
 
-  registroConNest(datos: any){
-    return this.http.post<any>(`${this.baseUrl}/register`,datos);
+  registroConNest(datos: any) {
+    return this.http.post<any>(`${this.baseUrl}/auth/register`, datos);
   }
 }
