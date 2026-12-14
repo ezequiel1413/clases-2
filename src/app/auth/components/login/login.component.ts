@@ -39,7 +39,7 @@ export class LoginComponent implements OnInit {
 
     const { email, password, rememberMe } = this.loginForm.value;
 
-    this.authService.loginConNest({ email, password }).subscribe({
+    this.authService.loginConNest({ email, password, rememberMe }).subscribe({
       next: (res: any) => {
         localStorage.setItem('acces_token', res.token);
 
